@@ -97,27 +97,9 @@
   const yearEl = $("#year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  /* ---------- Theme toggle ---------- */
+  /* Light/dark is not a user toggle any more: each section is ivory or ebony
+     and fx.js sets data-theme from whichever one is on screen. */
   const root = document.documentElement;
-  const themeToggle = $("#themeToggle");
-  const stored = (() => { try { return localStorage.getItem("theme"); } catch (e) { return null; } })();
-  // dark-first: the futuristic look is the default; visitors can still toggle
-  const initial = stored || "dark";
-  setTheme(initial);
-
-  function setTheme(mode) {
-    root.setAttribute("data-theme", mode);
-    if (themeToggle) themeToggle.setAttribute("aria-pressed", String(mode === "light"));
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", mode === "light" ? "#F7F8FA" : "#04060C");
-  }
-  if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-      setTheme(next);
-      try { localStorage.setItem("theme", next); } catch (e) {}
-    });
-  }
 
   /* ---------- Nav scrolled state ---------- */
   const nav = $("#nav");
@@ -239,19 +221,19 @@
   function animateCount(el) {
     const target = parseFloat(el.dataset.count);
     const decimals = parseInt(el.dataset.decimals || "0", 10);
+    const prefix = el.dataset.prefix || "";
     const suffix = el.dataset.suffix || "";
-    if (prefersReduced) {
-      el.textContent = target.toFixed(decimals) + suffix;
-      return;
-    }
+    const group = el.dataset.group === "1";
+    const fmt = (v) => prefix + (group ? Math.round(v).toLocaleString("en-US") : v.toFixed(decimals)) + suffix;
+    if (prefersReduced) { el.textContent = fmt(target); return; }
     const dur = 1400;
     const start = performance.now();
     function tick(now) {
       const p = Math.min((now - start) / dur, 1);
       const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = (target * eased).toFixed(decimals) + suffix;
+      el.textContent = fmt(target * eased);
       if (p < 1) requestAnimationFrame(tick);
-      else el.textContent = target.toFixed(decimals) + suffix;
+      else el.textContent = fmt(target);
     }
     requestAnimationFrame(tick);
   }

@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Harsh Vardhan Gupta — Systems Software Engineer</title>
-  <meta name="description" content="Harsh Vardhan Gupta is a systems software engineer at Nutanix building distributed platforms, Kubernetes workloads, and Linux internals — and an avid scuba diver, traveler, and food explorer." />
+  <meta name="description" content="Harsh Vardhan Gupta is a systems software engineer at Nutanix building the microservices platform on Kubernetes, and is researching FoamForge — AI for underwater buoyancy materials. Also: pianist, scuba diver, traveler." />
   <meta name="author" content="Harsh Vardhan Gupta" />
-  <meta name="theme-color" content="#04060C" />
+  <meta name="theme-color" content="#0D0C0A" />
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Harsh Vardhan Gupta — Systems Software Engineer & Explorer" />
-  <meta property="og:description" content="Building the systems beneath the software at Nutanix. Off the clock: underwater, or three timezones away." />
+  <meta property="og:description" content="Building the systems beneath the software at Nutanix, and researching AI for underwater buoyancy materials." />
   <meta property="og:image" content="assets/img/og-image.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
@@ -21,14 +21,17 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- one glyph (the G clef) for the score canvas -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Music&text=%F0%9D%84%9E&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/score.css" />
 
   <!-- Boot flag: shows the preloader; fx.js removes it. CSS has a failsafe auto-hide. -->
-  <script>document.documentElement.classList.add("is-booting");</script>
+  <script>document.documentElement.classList.add("is-booting", "js");</script>
 
-  <!-- Three.js for the 3D globe (loaded as an ES module from a CDN; no build step) -->
+  <!-- Three.js for the travel globe only (ES module from a CDN; no build step) -->
   <script type="importmap">
   {
     "imports": {
@@ -41,29 +44,37 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ===================== PRELOADER (boot sequence) ===================== -->
+  <!-- ===================== PRELOADER ===================== -->
   <div class="preloader" id="preloader" aria-hidden="true">
     <div class="preloader__inner">
-      <span class="preloader__brand">HVG<span class="preloader__caret">_</span></span>
+      <span class="preloader__brand">HVG</span>
       <div class="preloader__bar"><span id="preBar"></span></div>
       <div class="preloader__row">
-        <span class="preloader__status" id="preStatus">booting systems…</span>
+        <span class="preloader__status" id="preStatus">tuning…</span>
         <span class="preloader__pct" id="prePct">0%</span>
       </div>
     </div>
   </div>
 
-  <!-- ===================== 3D PARTICLE BACKGROUND ===================== -->
-  <div class="bg3d" id="bg3d" aria-hidden="true"></div>
+  <!-- ===================== BACKGROUND: the piano (a photo of mine) + the score canvas =====================
+       Both are fixed behind the page. fx.js fades each piano in while its section is on screen;
+       assets/js/notes.js draws the flowing staves and flying notes on top of it. -->
+  <div class="piano piano--hero" data-for="hero" aria-hidden="true">
+    <picture>
+      <source type="image/webp" srcset="assets/img/beyond/music/piano-1.webp" />
+      <img src="assets/img/beyond/music/piano-1.jpg" width="1125" height="1500" alt="" decoding="async" />
+    </picture>
+  </div>
+  <div class="piano piano--coda" data-for="contact" aria-hidden="true">
+    <picture>
+      <source type="image/webp" srcset="assets/img/beyond/music/piano-1.webp" />
+      <img src="assets/img/beyond/music/piano-1.jpg" width="1125" height="1500" alt="" loading="lazy" decoding="async" />
+    </picture>
+  </div>
+  <canvas class="score" id="notes" aria-hidden="true"></canvas>
 
   <!-- Scroll progress -->
   <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
-
-  <!-- Custom cursor (pointer devices only; enabled by fx.js) -->
-  <div class="cursor" id="cursor" aria-hidden="true">
-    <div class="cursor__dot" id="cursorDot"></div>
-    <div class="cursor__ring" id="cursorRing"></div>
-  </div>
 
   <!-- ===================== NAV ===================== -->
   <header class="nav" id="nav">
@@ -75,17 +86,18 @@
 
       <nav class="nav__links" aria-label="Primary">
         <a href="#about" class="nav__link">About</a>
-        <a href="#experience" class="nav__link">Experience</a>
+        <a href="#systems" class="nav__link">Systems</a>
+        <a href="#foam" class="nav__link">Foam</a>
         <a href="#work" class="nav__link">Work</a>
         <a href="#writing" class="nav__link">Writing</a>
-        <a href="#beyond" class="nav__link">Beyond Code</a>
+        <a href="#beyond" class="nav__link">Off the clock</a>
         <a href="#contact" class="nav__link">Contact</a>
       </nav>
 
       <div class="nav__actions">
-        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark and light theme" aria-pressed="false">
-          <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <button class="icon-btn sound" id="soundToggle" aria-pressed="false" aria-label="Turn note sound on">
+          <svg class="icon sound__on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          <svg class="icon sound__off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
         </button>
         <a class="btn btn--ghost nav__resume" href="assets/Harsh_Vardhan_Gupta_Resume.pdf" target="_blank" rel="noopener">
           Résumé
@@ -102,10 +114,11 @@
   <div class="mobile-menu" id="mobileMenu" hidden>
     <nav class="mobile-menu__nav" aria-label="Mobile">
       <a href="#about" class="mobile-menu__link">About</a>
-      <a href="#experience" class="mobile-menu__link">Experience</a>
+      <a href="#systems" class="mobile-menu__link">Systems</a>
+      <a href="#foam" class="mobile-menu__link">Foam</a>
       <a href="#work" class="mobile-menu__link">Work</a>
       <a href="#writing" class="mobile-menu__link">Writing</a>
-      <a href="#beyond" class="mobile-menu__link">Beyond Code</a>
+      <a href="#beyond" class="mobile-menu__link">Off the clock</a>
       <a href="#contact" class="mobile-menu__link">Contact</a>
       <a href="assets/Harsh_Vardhan_Gupta_Resume.pdf" target="_blank" rel="noopener" class="mobile-menu__link mobile-menu__link--accent">Download Résumé →</a>
     </nav>
@@ -114,96 +127,29 @@
   <main id="main">
     <span id="top"></span>
 
-    <!-- ===================== HERO ===================== -->
-    <section class="hero" id="hero">
-      <div class="hero__bg" aria-hidden="true">
-        <div class="hero__grid"></div>
-        <div class="hero__blob hero__blob--1"></div>
-        <div class="hero__blob hero__blob--2"></div>
+    <!-- ===================== 00 · HERO — the piano, and the score rising out of it ===================== -->
+    <section class="chapter chapter--hero" id="hero" data-tone="ebony">
+      <i class="key" data-scene="hero" style="top:50%"></i>
+      <div class="chapter__text">
+        <p class="chapter__eyebrow"><span data-scramble>Harsh Vardhan Gupta · Systems engineer</span></p>
+        <h1 class="chapter__title chapter__title--hero">
+          <span class="ln"><span>I build the systems</span></span>
+          <span class="ln"><span><em>beneath</em> the software.</span></span>
+        </h1>
+        <p class="chapter__lede">
+          Platform engineer at <strong>Nutanix</strong> by day. After hours, I'm researching
+          <strong>FoamForge</strong> — AI for the foam that keeps underwater vehicles afloat.
+        </p>
+        <ul class="tags">
+          <li>MTS&#8209;1 · Nutanix</li><li>Researching FoamForge</li><li>Bengaluru, India</li>
+        </ul>
       </div>
-
-      <div class="container hero__inner">
-        <div class="hero__content">
-          <p class="eyebrow reveal">
-            <span class="eyebrow__dot" aria-hidden="true"></span>
-            <span data-scramble>Bengaluru, India · Systems Software Engineer</span>
-          </p>
-          <h1 class="hero__title reveal">
-            I build the systems
-            <span class="hero__title-accent">beneath</span>
-            the software.
-          </h1>
-          <p class="hero__lede reveal">
-            I'm <strong>Harsh Vardhan Gupta</strong> — a Member of Technical Staff at
-            <strong>Nutanix</strong>, where I break monoliths into Kubernetes workloads and
-            tune Linux internals. Off the clock, I'm usually underwater on a dive,
-            or three timezones away chasing food and new places.
-          </p>
-          <div class="hero__cta reveal">
-            <a href="#work" class="btn btn--primary">
-              View my work
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a href="#contact" class="btn btn--ghost">Get in touch</a>
-          </div>
-
-          <ul class="hero__stats reveal" aria-label="Highlights">
-            <li><span class="hero__stat-num" data-count="40" data-suffix="%">0%</span><span class="hero__stat-label">Dev productivity lift</span></li>
-            <li><span class="hero__stat-num" data-count="3" data-suffix="">0</span><span class="hero__stat-label">Published papers</span></li>
-            <li><span class="hero__stat-num" data-count="9.2" data-decimals="2" data-suffix="">0</span><span class="hero__stat-label">CGPA · BITS Pilani</span></li>
-          </ul>
-        </div>
-
-        <div class="hero__visual reveal">
-          <div class="portrait-card">
-            <picture>
-              <source type="image/webp" srcset="assets/img/about-portrait.webp" />
-              <img src="assets/img/about-portrait.jpg" width="975" height="1300"
-                   alt="Harsh Vardhan Gupta smiling, holding a kitten" fetchpriority="high" decoding="async" />
-            </picture>
-            <div class="portrait-card__badge">
-              <span class="pulse" aria-hidden="true"></span>
-              <span>Currently &middot; MTS&#8209;1 @ Nutanix</span>
-            </div>
-            <div class="portrait-card__coords" aria-hidden="true">12.97° N, 77.59° E</div>
-          </div>
-        </div>
-      </div>
-
-      <a href="#about" class="hero__scroll" aria-label="Scroll to about">
-        <span>Scroll</span>
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-      </a>
     </section>
 
-    <!-- ===================== MARQUEE ===================== -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>Kubernetes</span><span class="marquee__dot">/</span>
-        <span>Linux Kernel</span><span class="marquee__dot">/</span>
-        <span>Distributed Systems</span><span class="marquee__dot">/</span>
-        <span>Go</span><span class="marquee__dot">/</span>
-        <span>CI/CD</span><span class="marquee__dot">/</span>
-        <span>Microservices</span><span class="marquee__dot">/</span>
-        <span>AWS</span><span class="marquee__dot">/</span>
-        <span>LLMs</span><span class="marquee__dot">/</span>
-        <span>Scuba</span><span class="marquee__dot">/</span>
-        <span>Travel</span><span class="marquee__dot">/</span>
-        <span>Kubernetes</span><span class="marquee__dot">/</span>
-        <span>Linux Kernel</span><span class="marquee__dot">/</span>
-        <span>Distributed Systems</span><span class="marquee__dot">/</span>
-        <span>Go</span><span class="marquee__dot">/</span>
-        <span>CI/CD</span><span class="marquee__dot">/</span>
-        <span>Microservices</span><span class="marquee__dot">/</span>
-        <span>AWS</span><span class="marquee__dot">/</span>
-        <span>LLMs</span><span class="marquee__dot">/</span>
-        <span>Scuba</span><span class="marquee__dot">/</span>
-        <span>Travel</span><span class="marquee__dot">/</span>
-      </div>
-    </div>
-
-    <!-- ===================== ABOUT ===================== -->
-    <section class="section about" id="about">
+    <!-- ===================== 01 · ABOUT ===================== -->
+    <section class="section about" id="about" data-tone="ivory">
+      <i class="key" data-scene="margin" style="top:30%"></i>
+      <i class="key" data-scene="margin" style="top:92%"></i>   <!-- hold the quiet route until the next chapter arrives -->
       <div class="container">
         <div class="section__head reveal">
           <span class="section__kicker"><span class="section__num">01</span> About</span>
@@ -213,11 +159,11 @@
         <div class="about__grid">
           <div class="about__visual reveal">
             <picture>
-              <source type="image/webp" srcset="assets/img/goldengate.webp" />
-              <img src="assets/img/goldengate.jpg" width="1050" height="1400" loading="lazy" decoding="async"
-                   alt="Harsh standing on a lookout with the Golden Gate Bridge behind him" />
+              <source type="image/webp" srcset="assets/img/about-portrait.webp" />
+              <img src="assets/img/about-portrait.jpg" width="975" height="1300" decoding="async"
+                   alt="Harsh Vardhan Gupta smiling, holding a kitten" />
             </picture>
-            <div class="about__visual-tag">San Francisco, CA</div>
+            <div class="about__visual-tag">12.97° N, 77.59° E · Bengaluru</div>
           </div>
 
           <div class="about__body reveal">
@@ -227,17 +173,20 @@
               curiosity about everything else.
             </p>
             <p>
-              Today I'm on the <strong>Microservices Platform team at Nutanix</strong>, migrating
-              monolithic services into independently maintainable, containerized workloads on
-              Kubernetes. I automate the unglamorous parts — release pipelines, CI/CD, and Linux
-              gold images for Rocky and RHEL — so other engineers can ship faster (about
-              <strong>40% faster</strong>, last we measured).
+              Today I'm on the <strong>Microservices Platform team at Nutanix</strong>, decomposing
+              monoliths into independently deployable services on Kubernetes and building the
+              platform plumbing — packaging, upgrades, service lifecycle — that other product
+              teams ship on. Lately that means re-architecting a distributed logging pipeline
+              (<strong>&gt;90% less memory</strong>) and automating releases so engineers move
+              <strong>20–25% faster</strong>.
             </p>
             <p>
               Before Nutanix I shipped LLM-powered tooling at <strong>DevRev</strong>, was a
               <strong>Visiting Researcher at NYU Tandon</strong>, and published award-winning work
-              spanning computer vision and quantitative finance. I like problems that sit at the
-              seams between fields.
+              spanning computer vision and quantitative finance. The NYU stint is where materials
+              science got under my skin — these days I'm researching <a class="inline-link" href="#lab">FoamForge</a>,
+              AI for underwater buoyancy foam. I like problems that sit at
+              the seams between fields.
             </p>
             <p>
               And when the laptop closes, I go looking for the edges of the map — scuba gear on,
@@ -246,21 +195,68 @@
 
             <dl class="facts">
               <div class="facts__row"><dt>Now</dt><dd>Member of Technical Staff&#8209;1, Nutanix</dd></div>
+              <div class="facts__row"><dt>Researching</dt><dd>FoamForge — AI for buoyancy materials</dd></div>
               <div class="facts__row"><dt>Based in</dt><dd>Bengaluru, India</dd></div>
               <div class="facts__row"><dt>Education</dt><dd>B.E. CS + M.Sc. Economics, BITS Pilani</dd></div>
-              <div class="facts__row"><dt>Focus</dt><dd>Distributed systems, Linux, Kubernetes</dd></div>
+              <div class="facts__row"><dt>Focus</dt><dd>Distributed systems, Kubernetes, AI for materials</dd></div>
               <div class="facts__row"><dt>Off-hours</dt><dd>Scuba · travel · trying every cuisine</dd></div>
             </dl>
           </div>
         </div>
+
+        <ul class="statline reveal" aria-label="Highlights">
+          <li><span class="statline__num" data-count="90" data-prefix="&gt;" data-suffix="%">&gt;90%</span><span class="statline__label">Logging memory cut</span></li>
+          <li><span class="statline__num" data-count="25" data-prefix="20–" data-suffix="%">20–25%</span><span class="statline__label">Dev productivity lift</span></li>
+          <li><span class="statline__num" data-count="3">3</span><span class="statline__label">Published papers</span></li>
+          <li><span class="statline__num" data-count="9.2" data-decimals="2">9.20</span><span class="statline__label">CGPA · BITS Pilani</span></li>
+        </ul>
       </div>
     </section>
 
-    <!-- ===================== EXPERIENCE ===================== -->
-    <section class="section experience" id="experience">
+    <!-- ===================== 02 · SYSTEMS ===================== -->
+    <section class="chapter chapter--right" id="systems" data-tone="ebony">
+      <i class="key" data-scene="sideA" data-side="left" style="top:22%"></i>
+      <i class="key" data-scene="sideA" data-side="left" style="top:70%"></i>
+      <div class="chapter__text">
+        <p class="chapter__eyebrow"><span class="chapter__num">02</span> Nutanix · Microservices Platform</p>
+        <h2 class="chapter__title">
+          <span class="ln"><span>Monoliths,</span></span>
+          <span class="ln"><span>taken <em>apart.</em></span></span>
+        </h2>
+        <p class="chapter__lede">
+          Decomposing monolithic services into independently deployable, containerized
+          microservices on Kubernetes — and building the packaging, upgrade and
+          service-lifecycle layer that other product teams ship on.
+        </p>
+        <ul class="tags"><li>Kubernetes</li><li>Go</li><li>Python</li><li>Docker</li></ul>
+      </div>
+    </section>
+
+    <!-- ===================== 03 · STREAM — logging pipeline ===================== -->
+    <section class="chapter chapter--left" id="stream" data-tone="ebony">
+      <i class="key" data-scene="rush" data-side="right" style="top:45%"></i>
+      <div class="chapter__text">
+        <p class="chapter__eyebrow"><span class="chapter__num">03</span> Nutanix · Distributed logging</p>
+        <h2 class="chapter__title">
+          <span class="ln"><span>Logs, streamed</span></span>
+          <span class="ln"><span>straight <em>through.</em></span></span>
+        </h2>
+        <p class="chapter__lede">
+          Re-architecting a distributed logging pipeline to eliminate shared-storage POSIX
+          lock contention and Ruby GC (fluentd) overhead — streaming directly to VictoriaLogs.
+        </p>
+        <p class="chapter__stat"><strong>&gt;90%</strong> lower memory footprint</p>
+        <ul class="tags"><li>VictoriaLogs</li><li>Linux</li><li>Distributed systems</li></ul>
+      </div>
+    </section>
+
+    <!-- ===================== 04 · EXPERIENCE ===================== -->
+    <section class="section experience" id="experience" data-tone="ebony">
+      <i class="key" data-scene="margin" style="top:16%"></i>
+      <i class="key" data-scene="margin" style="top:94%"></i>
       <div class="container">
         <div class="section__head reveal">
-          <span class="section__kicker"><span class="section__num">02</span> Experience</span>
+          <span class="section__kicker"><span class="section__num">04</span> Experience</span>
           <h2 class="section__title">Where I've<br><em>shipped.</em></h2>
         </div>
 
@@ -270,18 +266,18 @@
             <div class="timeline__card">
               <div class="timeline__top">
                 <div>
-                  <h3 class="timeline__role">Member of Technical Staff&#8209;1</h3>
+                  <h3 class="timeline__role">Member of Technical Staff&#8209;1 <span class="timeline__team">· Microservices Platform</span></h3>
                   <p class="timeline__org">Nutanix · Bengaluru</p>
                 </div>
                 <span class="timeline__date">Oct 2024 — Present</span>
               </div>
               <ul class="timeline__points">
-                <li>Migrating monolithic services into independently maintainable, containerized workloads on <strong>Kubernetes</strong> with the Microservices Platform team.</li>
-                <li>Lifted developer productivity <strong>~40%</strong> via CI/CD pipeline automation in Jenkins &amp; Dolphin Scheduler, and parallelized the release process.</li>
-                <li>Work closely on <strong>Linux kernels</strong> and gold images for Rocky and RHEL distributions.</li>
+                <li>Decomposing monolithic services into independently deployable, containerized microservices on <strong>Kubernetes</strong>; building the platform infrastructure — packaging, upgrades, service lifecycle — that other product teams ship on.</li>
+                <li>Re-architecting a <strong>distributed logging pipeline</strong> to eliminate shared-storage POSIX lock contention and Ruby GC (fluentd) overhead by streaming directly to VictoriaLogs, cutting memory footprint by <strong>&gt;90%</strong>.</li>
+                <li>Raised developer productivity <strong>20–25%</strong> through CI/CD pipeline automation (Jenkins, Terraform, AWS) and release parallelization; maintain <strong>Linux kernels</strong> and gold images for Rocky and RHEL distributions.</li>
               </ul>
               <ul class="chips" aria-label="Tech stack">
-                <li>Python</li><li>Kubernetes</li><li>Go</li><li>AWS</li><li>Docker</li><li>Linux</li><li>CI/CD</li><li>Distributed Systems</li>
+                <li>Python</li><li>Go</li><li>Kubernetes</li><li>Docker</li><li>AWS</li><li>Terraform</li><li>Jenkins</li><li>Linux</li><li>Distributed Systems</li>
               </ul>
             </div>
           </li>
@@ -351,28 +347,178 @@
       </div>
     </section>
 
-    <!-- ===================== WORK ===================== -->
-    <section class="section work" id="work">
+    <!-- ===================== 05 · FOAM — FoamForge research ===================== -->
+    <section class="chapter chapter--left" id="foam" data-tone="ebony">
+      <i class="key" data-scene="sideB" data-side="right" style="top:45%"></i>
+      <div class="chapter__text">
+        <p class="chapter__eyebrow"><span class="chapter__num">05</span> Research · FoamForge</p>
+        <h2 class="chapter__title">
+          <span class="ln"><span>Foam that</span></span>
+          <span class="ln"><span><em>floats.</em></span></span>
+        </h2>
+        <p class="chapter__lede">
+          Hollow glass microspheres set in resin: the buoyancy material on deep-sea
+          vehicles. How many spheres you pack in decides whether it floats — try it.
+        </p>
+        <div class="foam-panel">
+          <div class="loading">
+            <label class="loading__label" for="vfRange">Microsphere loading <output id="vfOut" for="vfRange">40 vol%</output></label>
+            <input class="loading__range" id="vfRange" type="range" min="5" max="60" step="1" value="40" />
+          </div>
+          <dl class="readout" aria-live="polite">
+            <div><dt>Ideal density</dt><dd><span id="rhoOut">0.89</span> g/cm³</dd></div>
+            <div><dt>In seawater</dt><dd id="liftOut" class="is-float">floats · +0.13 kg/L</dd></div>
+          </dl>
+          <p class="stage__note">Illustrative: rule of mixtures for epoxy (1.18 g/cm³) and 0.46 g/cm³ glass microspheres, no voids. Not a FoamForge prediction.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 06 · RESEARCH — FoamForge ===================== -->
+    <section class="section lab" id="lab" data-tone="ebony">
+      <i class="key" data-scene="margin" style="top:12%"></i>
       <div class="container">
         <div class="section__head reveal">
-          <span class="section__kicker"><span class="section__num">03</span> Selected Work</span>
+          <span class="section__kicker"><span class="section__num">06</span> Research · FoamForge</span>
+          <h2 class="section__title">AI for <em>underwater</em><br>buoyancy materials.</h2>
+          <p class="section__sub">
+            I'm researching <strong>FoamForge</strong>, working with Prof. Nikhil Gupta
+            (NYU Tandon): physics and machine learning to help choose buoyancy materials,
+            screen formulations and plan the next experiment.
+          </p>
+        </div>
+
+        <div class="bento">
+          <article class="bento__tile bento__tile--product reveal">
+            <div class="work-card__meta">
+              <span class="work-card__tag work-card__tag--accent">Research · Work in progress</span>
+              <span class="work-card__year">2026 — Present</span>
+            </div>
+            <h3 class="bento__title">FoamForge</h3>
+            <p class="bento__desc">
+              Buoyancy foam is slow to get right and costly to get wrong: the evidence is
+              scattered across papers and supplier sheets, and every candidate still needs a
+              physical test. FoamForge narrows what to make and test next.
+            </p>
+            <ol class="steps">
+              <li><span class="steps__n">01</span><div><strong>Pick</strong><p>Compare supplier-rated foams against depth, lift and space.</p></div></li>
+              <li><span class="steps__n">02</span><div><strong>Predict</strong><p>Find a filler loading for your stiffness and density targets.</p></div></li>
+              <li><span class="steps__n">03</span><div><strong>Plan</strong><p>Choose the next experiment and prepare the test worksheet.</p></div></li>
+            </ol>
+          </article>
+
+          <div class="bento__pair">
+          <article class="bento__tile bento__tile--stat reveal">
+            <span class="bento__num" data-count="1781" data-group="1">1,781</span>
+            <p class="bento__statlabel">records extracted from <strong>130 papers</strong> in the syntactic-foam literature database</p>
+          </article>
+          <article class="bento__tile bento__tile--stat reveal">
+            <span class="bento__num" data-count="25">25</span>
+            <p class="bento__statlabel">supplier-rated buoyancy grades screened into the catalogue</p>
+          </article>
+          </div>
+
+          <article class="bento__tile bento__tile--research reveal">
+            <span class="bento__kicker">Research · Data</span>
+            <h3 class="bento__title bento__title--sm">FoamGPT</h3>
+            <p class="bento__desc">
+              Thirty years of syntactic-foam literature, turned into a machine-readable
+              process–structure–property dataset by LLM extraction. Every record keeps
+              verbatim evidence quotes, so any number can be audited back to its paper.
+            </p>
+            <ul class="chips chips--sm"><li>LLM extraction</li><li>Provenance</li><li>Python</li></ul>
+          </article>
+          <article class="bento__tile bento__tile--research reveal">
+            <span class="bento__kicker">Research · Simulation</span>
+            <h3 class="bento__title bento__title--sm">FoamSim&#8209;Agent</h3>
+            <p class="bento__desc">
+              A validated micromechanics toolkit — Hashin–Shtrikman bounds, Mori–Tanaka,
+              random hollow-sphere packing, voxel finite elements — and a benchmark asking
+              whether AI coding agents can run simulations you can actually trust.
+            </p>
+            <ul class="chips chips--sm"><li>Micromechanics</li><li>FEM</li><li>Agent benchmark</li></ul>
+          </article>
+          <article class="bento__tile bento__tile--research reveal">
+            <span class="bento__kicker">Research · Models</span>
+            <h3 class="bento__title bento__title--sm">FoamWorks</h3>
+            <p class="bento__desc">
+              Hierarchical Gaussian-process models that estimate stiffness with uncertainty,
+              checked against finite-element simulation — and a loop that proposes the next
+              test worth running.
+            </p>
+            <ul class="chips chips--sm"><li>Gaussian processes</li><li>Uncertainty</li><li>Active learning</li></ul>
+          </article>
+
+          <article class="bento__tile bento__tile--thread reveal">
+            <span class="bento__kicker">The materials thread</span>
+            <ol class="thread">
+              <li>
+                <span class="thread__when">2023 · NYU Tandon</span>
+                <p>Automated grain-size measurement from micrographs (ASTM Heyn intercept): 25–30&nbsp;s down to ~2&nbsp;s. NSF-funded, with Prof. Nikhil Gupta.</p>
+              </li>
+              <li>
+                <span class="thread__when">2024 · Indian Foundry Journal</span>
+                <p>Two papers on imaging for particle and grain size — one a Best Paper Award.</p>
+              </li>
+              <li>
+                <span class="thread__when">2026 · Syntactic foams</span>
+                <p>FoamGPT, FoamSim-Agent and FoamWorks: literature-scale data, micromechanics and surrogate models. Papers in preparation.</p>
+              </li>
+              <li class="is-now">
+                <span class="thread__when">Now · FoamForge</span>
+                <p>Turning it into a tool for one real formulation decision.</p>
+              </li>
+            </ol>
+          </article>
+        </div>
+
+        <p class="lab__foot reveal">
+          <span>Screening, not qualification — predictions guide tests; tests establish performance.</span>
+          <a href="#contact">Cast, test or buy syntactic foam? Talk to me
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== 07 · WORK ===================== -->
+    <section class="section work" id="work" data-tone="ivory">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__kicker"><span class="section__num">07</span> Selected work</span>
           <h2 class="section__title">Things I've<br><em>built &amp; researched.</em></h2>
         </div>
 
         <div class="work__grid">
-          <article class="work-card work-card--wide reveal">
+          <article class="work-card reveal">
             <div class="work-card__meta">
               <span class="work-card__tag work-card__tag--accent">Flagship · Nutanix</span>
               <span class="work-card__year">2024 — Present</span>
             </div>
-            <h3 class="work-card__title">Monolith → Kubernetes platform migration</h3>
+            <h3 class="work-card__title">Monolith → Kubernetes microservices platform</h3>
             <p class="work-card__desc">
-              Re-architecting core services into independently deployable, containerized workloads,
-              with pipeline automation that parallelized releases and lifted developer productivity
-              by roughly 40%.
+              Decomposing core services into independently deployable, containerized
+              microservices, and building the platform layer underneath — packaging, upgrades
+              and service lifecycle — that other product teams ship on. CI/CD automation and
+              release parallelization lifted developer productivity 20–25%.
             </p>
             <ul class="chips chips--sm">
-              <li>Kubernetes</li><li>Go</li><li>CI/CD</li><li>Jenkins</li><li>Linux</li>
+              <li>Kubernetes</li><li>Go</li><li>Python</li><li>Terraform</li><li>Jenkins</li>
+            </ul>
+          </article>
+
+          <article class="work-card reveal">
+            <div class="work-card__meta">
+              <span class="work-card__tag work-card__tag--accent">Distributed Systems · Nutanix</span>
+              <span class="work-card__year">Ongoing</span>
+            </div>
+            <h3 class="work-card__title">Logging pipeline, re-architected</h3>
+            <p class="work-card__desc">
+              Re-architecting a distributed logging pipeline to eliminate shared-storage
+              POSIX lock contention and Ruby GC (fluentd) overhead by streaming directly to
+              VictoriaLogs — cutting memory footprint by <strong>more than 90%</strong>.
+            </p>
+            <ul class="chips chips--sm">
+              <li>VictoriaLogs</li><li>Distributed Systems</li><li>Kubernetes</li><li>Linux</li><li>Observability</li>
             </ul>
           </article>
 
@@ -459,11 +605,11 @@
       </div>
     </section>
 
-    <!-- ===================== WRITING / RECOGNITION ===================== -->
-    <section class="section writing" id="writing">
+    <!-- ===================== 08 · WRITING / RECOGNITION ===================== -->
+    <section class="section writing" id="writing" data-tone="ivory">
       <div class="container">
         <div class="section__head reveal">
-          <span class="section__kicker"><span class="section__num">04</span> Writing &amp; Recognition</span>
+          <span class="section__kicker"><span class="section__num">08</span> Writing &amp; recognition</span>
           <h2 class="section__title">Published &amp;<br><em>peer-reviewed.</em></h2>
         </div>
 
@@ -510,7 +656,7 @@
           <div class="toolbox__grid">
             <div class="toolbox__group">
               <h4>Systems &amp; Infra</h4>
-              <ul class="chips"><li>Kubernetes</li><li>Docker</li><li>Linux / UNIX</li><li>AWS</li><li>CI/CD</li><li>Jenkins</li><li>Microservices</li><li>Distributed Systems</li></ul>
+              <ul class="chips"><li>Kubernetes</li><li>Docker</li><li>Linux / UNIX</li><li>AWS</li><li>Terraform</li><li>Jenkins</li><li>CI/CD</li><li>VictoriaLogs</li><li>Microservices</li><li>Distributed Systems</li></ul>
             </div>
             <div class="toolbox__group">
               <h4>Languages</h4>
@@ -518,23 +664,24 @@
             </div>
             <div class="toolbox__group">
               <h4>AI / ML</h4>
-              <ul class="chips"><li>TensorFlow</li><li>Keras</li><li>PyTorch</li><li>LLMs</li><li>Langchain</li><li>OpenCV</li></ul>
+              <ul class="chips"><li>TensorFlow</li><li>Keras</li><li>PyTorch</li><li>LLMs</li><li>Langchain</li><li>OpenCV</li><li>Gaussian Processes</li></ul>
             </div>
             <div class="toolbox__group">
               <h4>Data &amp; Tools</h4>
-              <ul class="chips"><li>MongoDB</li><li>MySQL</li><li>Git</li><li>Dolphin Scheduler</li></ul>
+              <ul class="chips"><li>PostgreSQL</li><li>MongoDB</li><li>MySQL</li><li>FastAPI</li><li>Git</li><li>Dolphin Scheduler</li></ul>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================== BEYOND CODE ===================== -->
-    <section class="section beyond" id="beyond">
+    <!-- ===================== 09 · OFF THE CLOCK (beyond code) ===================== -->
+    <section class="section beyond" id="beyond" data-tone="ivory">
+      <i class="key" data-scene="margin" style="top:92%"></i>
       <div class="container">
         <div class="section__head section__head--center reveal">
-          <span class="section__kicker"><span class="section__num">05</span> Beyond Code</span>
-          <h2 class="section__title">Off the clock,<br>I chase <em>blue water</em> &amp; <em>new flavors.</em></h2>
+          <span class="section__kicker"><span class="section__num">09</span> Off the clock</span>
+          <h2 class="section__title">Off the clock, I chase<br><em>blue water</em> &amp; <em>new flavors.</em></h2>
           <p class="section__sub">
             Systems are my craft; the world is my hobby — diving reefs, collecting cities,
             befriending strays, and always finding the nearest piano.
@@ -560,20 +707,20 @@
       </div>
     </section>
 
-    <!-- ===================== CONTACT ===================== -->
-    <section class="section contact" id="contact">
-      <div class="container">
-        <div class="contact__card reveal">
-          <div class="contact__bg" aria-hidden="true"><div class="hero__blob hero__blob--1"></div></div>
-          <p class="eyebrow eyebrow--center">
-            <span class="eyebrow__dot" aria-hidden="true"></span> Let's talk
-          </p>
-          <h2 class="contact__title">Let's build something —<br>or swap <em>travel stories.</em></h2>
-          <p class="contact__lede">
-            Whether it's a systems problem, a research idea, or the best ramen in town,
-            my inbox is open.
-          </p>
-          <div class="contact__actions">
+    <!-- ===================== 10 · CONTACT — the score swirls round, the piano returns ===================== -->
+    <section class="chapter chapter--center chapter--contact" id="contact" data-tone="ebony">
+      <i class="key" data-scene="coda" style="top:50%"></i>
+      <div class="chapter__text">
+        <p class="chapter__eyebrow"><span class="chapter__num">10</span> Coda</p>
+        <h2 class="chapter__title">
+          <span class="ln"><span>Let's build</span></span>
+          <span class="ln"><span><em>something.</em></span></span>
+        </h2>
+        <p class="chapter__lede">
+          A systems problem, a research idea, a foam formulation — or the best ramen in
+          town. My inbox is open.
+        </p>
+        <div class="contact__actions">
             <a class="btn btn--primary btn--lg" href="mailto:harshelite.gupta@gmail.com">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 6l8 6 8-6"/></svg>
               harshelite.gupta@gmail.com
@@ -594,7 +741,6 @@
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 11v6M9 14l3 3 3-3"/></svg>
             </a>
           </div>
-        </div>
       </div>
     </section>
   </main>
@@ -630,11 +776,9 @@
 
   <script src="assets/js/beyond-data.js"></script>
   <script src="assets/js/main.js"></script>
-  <!-- GSAP for the futuristic motion layer (fx.js degrades gracefully without it) -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="assets/js/lab.js"></script>
+  <script src="assets/js/notes.js"></script>
   <script src="assets/js/fx.js"></script>
   <script type="module" src="assets/js/globe.js"></script>
-  <script type="module" src="assets/js/hero-3d.js"></script>
 </body>
 </html>
