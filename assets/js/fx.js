@@ -60,6 +60,21 @@
     })(t0);
   }
 
+  /* ---------- Section titles: wrap each line so it can rise out of a mask ---------- */
+  document.querySelectorAll(".section__title").forEach((h) => {
+    const lines = h.innerHTML.split(/<br\s*\/?>/i);
+    h.innerHTML = lines.map((l) => '<span class="ln"><span>' + l.trim() + "</span></span>").join("");
+  });
+
+  /* ---------- Local time in the hero strip ---------- */
+  const clock = document.getElementById("localTime");
+  if (clock && window.Intl) {
+    const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kolkata" });
+    const tick = () => { clock.textContent = fmt.format(new Date()); };
+    tick();
+    setInterval(tick, 20000);
+  }
+
   /* ---------- Chapter reveals ---------- */
   const chapterTexts = Array.from(document.querySelectorAll(".chapter__text"));
   if (reduce || !("IntersectionObserver" in window)) {
